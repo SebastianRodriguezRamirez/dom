@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            min-width: 350px;
+        }
+
+        h1 {
+            color: #2a5298;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        #counter {
+            font-size: 100px;
+            font-weight: bold;
+            margin: 30px 0;
+            transition: color 0.3s ease, transform 0.2s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #counter.positive {
+            color: #28a745;
+        }
+
+        #counter.negative {
+            color: #dc3545;
+        }
+
+        #counter.zero {
+            color: #333;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 24px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            min-width: 80px;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        #incrementBtn {
+            background: #28a745;
+            color: white;
+        }
+
+        #incrementBtn:hover {
+            background: #218838;
+            box-shadow: 0 6px 12px rgba(40, 167, 69, 0.4);
+        }
+
+        #decrementBtn {
+            background: #dc3545;
+            color: white;
+        }
+
+        #decrementBtn:hover {
+            background: #c82333;
+            box-shadow: 0 6px 12px rgba(220, 53, 69, 0.4);
+        }
+
+        #resetBtn {
+            background: #6c757d;
+            color: white;
+        }
+
+        #resetBtn:hover {
+            background: #5a6268;
+            box-shadow: 0 6px 12px rgba(108, 117, 125, 0.4);
+        }
+
+        .info {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .pulse {
+            animation: pulse 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔢 Contador </h1>
+        
+        <h2 id="counter" class="zero">0</h2>
+        
+        <div class="button-container">
+            <button id="decrementBtn">−</button>
+            <button id="resetBtn">Reset</button>
+            <button id="incrementBtn">+</button>
+        </div>
+        
+        <div class="info">
+            <strong>Verde:</strong> número positivo<br>
+            <strong>Rojo:</strong> número negativo<br>
+            <strong>Negro:</strong> número en cero
+        </div>
+    </div>
+
+    <script>
+
+        const counterDisplay = document.getElementById('counter');
+        const incrementBtn = document.getElementById('incrementBtn');
+        const decrementBtn = document.getElementById('decrementBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        let count = 0;
+
+        function updateCounter() {
+
+            counterDisplay.textContent = count;
+
+            counterDisplay.classList.remove('positive', 'negative', 'zero');
+
+            if (count > 0) {
+                counterDisplay.classList.add('positive');
+            } else if (count < 0) {
+                counterDisplay.classList.add('negative');
+            } else {
+                counterDisplay.classList.add('zero');
+            }
+
+            counterDisplay.classList.add('pulse');
+            setTimeout(() => {
+                counterDisplay.classList.remove('pulse');
+            }, 300);
+        }
+
+        incrementBtn.addEventListener('click', function() {
+            count++;
+            updateCounter();
+        });
+
+        decrementBtn.addEventListener('click', function() {
+            count--;
+            updateCounter();
+        });
+
+        resetBtn.addEventListener('click', function() {
+            count = 0;
+            updateCounter();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowUp' || e.key === '+') {
+                count++;
+                updateCounter();
+            } else if (e.key === 'ArrowDown' || e.key === '-') {
+                count--;
+                updateCounter();
+            } else if (e.key === 'r' || e.key === 'R') {
+                count = 0;
+                updateCounter();
+            }
+        });
+
+        updateCounter();
+    </script>
+</body>
+</html>
